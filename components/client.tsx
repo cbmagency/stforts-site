@@ -178,7 +178,7 @@ function NativeLeadForm({ variant = "callback", source }: { variant?: Variant; s
         {state === "sending" ? "Sending…" : variant === "planning" ? "Request a private consultation" : "Request a callback"}
         <ArrowIcon />
       </button>
-      <p className="form-note">If someone has just passed, calling is fastest: {SITE.phone}. Please don&rsquo;t include medical or financial details.</p>
+      <p className="form-note">If someone has just passed, calling is fastest: {SITE.phone}. Please don&rsquo;t include medical or financial details. See our <a href="/privacy" style={{ textDecoration: "underline" }}>privacy policy</a>.</p>
     </form>
   );
 }
