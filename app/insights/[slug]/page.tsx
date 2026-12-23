@@ -30,12 +30,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <div className="wrap">
           <div className="frame" style={{ aspectRatio: "16/9", maxHeight: 620 }}><img src={p.image} alt="" /></div>
         </div>
-        <div className="wrap section" style={{ paddingTop: 72 }}>
-          <div className="article">
+        <div className="section" style={{ paddingTop: 72 }}>
+          <div className="wrap"><div className="article">
             {p.body.map((b, i) =>
               b.h ? <h2 key={i}>{b.h}</h2> : b.list ? <ul key={i}>{b.list.map((l) => <li key={l}>{l}</li>)}</ul> : <p key={i}>{b.p}</p>,
             )}
-          </div>
+          </div></div>
         </div>
       </article>
       <ClosingCta />
