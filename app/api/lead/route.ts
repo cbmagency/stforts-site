@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 // All forms post here. Forwards to the St. Fort's GoHighLevel inbound webhook,
 // which stays server-side (GHL_WEBHOOK_URL) and is never sent to the browser.
 const FIELDS = [
-  "name", "phone", "email", "notes", "preferred_contact", "preferred_time", "inquiry_type", "source", "page_url",
+  "name", "phone", "email", "notes", "preferred_contact", "preferred_time", "sms_consent", "inquiry_type", "source", "page_url",
   "landing_page", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid",
 ] as const;
 
@@ -21,6 +21,8 @@ export async function POST(req: Request) {
   }
   if (!["immediate_need", "pre_planning", "callback"].includes(lead.inquiry_type)) lead.inquiry_type = "callback";
   lead.tags = lead.inquiry_type.replace("_", "-");
+  // Texts may only go to people who ticked the box, so anything else is an explicit "no".
+  lead.sms_consent = lead.sms_consent === "yes" ? "yes" : "no";
   lead.submitted_at = new Date().toISOString();
 
   const url = process.env.GHL_WEBHOOK_URL;

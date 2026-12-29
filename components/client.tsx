@@ -171,6 +171,14 @@ function NativeLeadForm({ variant = "callback", source }: { variant?: Variant; s
           {errors.immediate && <span className="field-err">{errors.immediate}</span>}
         </fieldset>
       )}
+      <label className="sms-ok">
+        <input type="checkbox" name="sms_consent" value="yes" />
+        <span>
+          Optional: I agree to receive text messages from {SITE.name} about my request, including replies and follow-ups.
+          Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.
+          Consent is not a condition of any purchase.
+        </span>
+      </label>
       {state === "error" && (
         <p className="field-err" role="alert">Something went wrong. Please call us at {SITE.phone} — we answer 24/7.</p>
       )}
@@ -178,7 +186,7 @@ function NativeLeadForm({ variant = "callback", source }: { variant?: Variant; s
         {state === "sending" ? "Sending…" : variant === "planning" ? "Request a private consultation" : "Request a callback"}
         <ArrowIcon />
       </button>
-      <p className="form-note">If someone has just passed, calling is fastest: {SITE.phone}. Please don&rsquo;t include medical or financial details. See our <a href="/privacy" style={{ textDecoration: "underline" }}>privacy policy</a>.</p>
+      <p className="form-note">If someone has just passed, calling is fastest: {SITE.phone}. Please don&rsquo;t include medical or financial details. See our <a href="/privacy" style={{ textDecoration: "underline" }}>privacy policy</a> and <a href="/terms" style={{ textDecoration: "underline" }}>terms</a>.</p>
     </form>
   );
 }
