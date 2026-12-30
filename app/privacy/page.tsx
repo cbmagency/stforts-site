@@ -16,7 +16,7 @@ export default function Privacy() {
           <div className="wrap" style={{ display: "grid", gap: 24, maxWidth: 980 }}>
             <p className="eyebrow">Privacy policy</p>
             <h1 className="display" style={{ fontSize: "clamp(36px, 5vw, 72px)" }}>Your family&rsquo;s privacy</h1>
-            <p className="muted">Last updated December 23, 2026</p>
+            <p className="muted">Last updated December 29, 2026</p>
           </div>
         </header>
         <div className="section" style={{ paddingTop: 32 }}>
@@ -73,8 +73,8 @@ export default function Privacy() {
 
             <h2>Text messages</h2>
             <p>
-              If you give us your number, we may text you about your request. Message and data rates may apply. Reply STOP at any time
-              to end texts. We don&rsquo;t share your mobile number or your consent to receive texts with other companies for their own marketing.
+              If you agree to receive texts, we may text you about your request. Message frequency varies. Message and data rates may
+              apply. Reply STOP at any time to end texts, or HELP for help. See our <a className="link" href="/terms">terms</a>. We don&rsquo;t share your mobile number or your consent to receive texts with other companies for their own marketing.
             </p>
 
             <h2>Your choices</h2>

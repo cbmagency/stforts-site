@@ -390,3 +390,8 @@ h1 em, h2 em, .display em, .path-t em { font-family: var(--sans); font-style: no
   .cx-teaser { right: 12px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: min(280px, calc(100vw - 24px)); }
   .cx-panel { right: 12px; left: 12px; width: auto; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); height: calc(100dvh - 150px - env(safe-area-inset-bottom, 0px)); }
 }
+
+/* Optional text-message consent on lead forms */
+.sms-ok { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; font-size: 14px; line-height: 1.5; cursor: pointer; }
+.form .sms-ok { color: rgba(243,238,230,.8); }
+.sms-ok input { width: 20px; height: 20px; min-height: 0; margin: 1px 0 0; padding: 0; accent-color: var(--champagne); }
